@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silver Tracker 2026</title>
+<script src=""></script>
+<style>
+body { font-family: sans-serif; background: #0f172a; color: white; padding: 20px; text-align: center; }
+.card { background: #1e293b; padding: 20px; border-radius: 15px; margin-bottom: 10px; border: 1px solid #334155; }
+.value { font-size: 1.5rem; font-weight: bold; color: #22c55e; }
+input { width: 80%; padding: 10px; margin: 10px 0; border-radius: 8px; border: none; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<div style="max-width: 400px; margin: auto;">
+<h2>Silver 2026 🥈</h2>
+<div class="card">Курс НБУ зараз (г): <div id="price" class="value">...</div></div>
+<div class="card">
+Ваші грами: <input type="number" id="g" oninput="calc()" placeholder="Скільки грамів?">
+Вартість зараз: <div id="now" class="value">0 грн</div>
+Прогноз (травень): <div id="future" class="value" style="color:#3b82f6">0 грн</div>
+</div>
+<canvas id="chart"></canvas>
+</div>
+<script>
+let rate = 0;
+async function start() {
+try {
+const res = await fetch('');
+const data = await res.json();
+const silver = data.find(i => i.r030 === 962);
+rate = silver.rate / 31.1035;
+document.getElementById('price').innerText = rate.toFixed(2);
+} catch (e) { document.getElementById('price').innerText = "Помилка API"; }
+}
+function calc() {
+let g = document.getElementById('g').value;
+document.getElementById('now').innerText = (g * rate).toLocaleString('uk-UA') + ' грн';
+document.getElementById('future').innerText = (g * 258).toLocaleString('uk-UA') + ' грн';
+}
+start();
+</script>
+</body>
+</html>
